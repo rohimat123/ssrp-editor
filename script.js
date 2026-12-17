@@ -403,8 +403,13 @@ async function uploadToImgBB() {
         const result = await response.json();
 
         if (result.success && result.data?.url) {
-            linkInput.value = result.data.url;
-        } else {
+    // Ubah i.ibb.co menjadi i.ibb.co.com agar langsung muncul / tembus blokir
+    const directUrl = result.data.url.replace(
+        'https://i.ibb.co/',
+        'https://i.ibb.co.com/'
+    );
+    linkInput.value = directUrl;
+} else {
             linkInput.value = result.error?.message || result.message || 'Upload failed';
         }
     } catch (error) {
