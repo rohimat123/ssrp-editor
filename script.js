@@ -403,7 +403,7 @@ async function uploadToImgBB() {
         const result = await response.json();
 
         if (result.success && result.data?.url) {
-            linkInput.value = `[img]${result.data.url}[/img]`;
+            linkInput.value = result.data.url;
         } else {
             linkInput.value = result.error?.message || result.message || 'Upload failed';
         }
