@@ -4,13 +4,6 @@
 
 
 // =========================================================
-// KONFIGURASI API IMGBB
-// =========================================================
-// Dapatkan API key gratis di: https://api.imgbb.com/
-const IMGBB_API_KEY = 'GANTI_DENGAN_API_KEY_IMGBB_KAMU';
-
-
-// =========================================================
 // CANVAS
 // =========================================================
 
@@ -384,7 +377,7 @@ function downloadImage() {
 
 
 // =========================================================
-// UPLOAD IMGBB
+// UPLOAD IMGBB (LEWAT VERCEL API ROUTE)
 // =========================================================
 
 async function uploadToImgBB() {
@@ -399,14 +392,12 @@ async function uploadToImgBB() {
     try {
         const imageData = canvas.toDataURL('image/png').split(',')[1];
 
-        const formData = new FormData();
-        formData.append('key', IMGBB_API_KEY);
-        formData.append('image', imageData);
-        formData.append('name', 'ssrp-image');
-
-        const response = await fetch('https://api.imgbb.com/1/upload', {
+        const response = await fetch('/api/upload', {
             method: 'POST',
-            body: formData
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ image: imageData })
         });
 
         const result = await response.json();
@@ -414,7 +405,7 @@ async function uploadToImgBB() {
         if (result.success && result.data?.url) {
             linkInput.value = `[img]${result.data.url}[/img]`;
         } else {
-            linkInput.value = result.error?.message || 'Upload failed';
+            linkInput.value = result.error?.message || result.message || 'Upload failed';
         }
     } catch (error) {
         linkInput.value = `Error: ${error.message}`;
